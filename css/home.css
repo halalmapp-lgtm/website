@@ -102,7 +102,7 @@ h2 em { font-style: normal; color: var(--gold); }
 .waitlist-status:empty { min-height: 0; margin-top: 0; }
 
 /* Hero sign-up card: the page's main call to action */
-.join-card { position: relative; max-width: 540px; margin-top: 28px; padding: 22px 24px 18px; border-radius: 24px; background: linear-gradient(160deg, rgba(47, 107, 79, 0.42), rgba(7, 19, 13, 0.72) 70%); border: 1px solid rgba(212, 173, 47, 0.5); box-shadow: 0 0 0 4px rgba(212, 173, 47, 0.06), 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 48px rgba(212, 173, 47, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.join-card { position: relative; max-width: 540px; margin-top: 28px; }
 .join-card .signup { margin-top: 0; max-width: none; }
 .signup--hero .signup-label::before, .signup--hero .signup-label::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
 .signup--hero .signup-label::after { transform: scaleX(-1); }
@@ -117,7 +117,7 @@ h2 em { font-style: normal; color: var(--gold); }
 .btn-join { padding: 14px 24px; font-size: 0.98rem; box-shadow: 0 8px 24px rgba(212, 173, 47, 0.35); }
 .btn-join::after { content: "→"; display: inline-block; transition: transform 0.2s; }
 .btn-join:hover::after { transform: translateX(3px); }
-.join-card .hero-stores { max-width: none; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--faint); }
+.join-card .hero-stores { max-width: none; margin: 18px 0 0; }
 
 /* Hero logo: same motion as the app's launch splash and the video outros.
    Pin pops up from its tip, then the fork and knife pop out (easeOutBack). */
@@ -334,13 +334,13 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(
   .plan-tag, .plan-note { min-height: 0; }
   .signup-row { flex-direction: column; border-radius: 22px; }
   .signup--hero .signup-row { align-items: stretch; border-radius: 0; gap: 10px; }
-  .join-card { margin-top: 20px; padding: 16px 16px 14px; border-radius: 20px; }
+  .join-card { margin-top: 22px; }
   .hero-logo { width: 30px; height: 45px; }
   .hero-top { gap: 10px; flex-wrap: nowrap; }
   .hero-top .pill { font-size: 0.7rem; gap: 8px; padding: 6px 11px 6px 6px; white-space: nowrap; }
   .join-title { font-size: 1.06rem; letter-spacing: -0.035em; margin-bottom: 8px; }
   .signup--hero input[type="email"] { padding-top: 8px; padding-bottom: 8px; }
-  .join-card .hero-stores { margin-top: 12px; padding-top: 12px; }
+  .join-card .hero-stores { margin-top: 14px; }
   .hero { padding-top: 98px; }
   h1 { margin: 16px 0 14px; }
   .lede { font-size: 1rem; line-height: 1.55; }
