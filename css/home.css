@@ -88,7 +88,7 @@ h2 em { font-style: normal; color: var(--gold); }
 .waitlist-status.is-error { color: var(--amber); }
 
 /* Hero sign-up: small label, underlined email field, store badges below */
-.signup--hero .signup-label { display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 10px; animation: glow 2.6s ease-in-out infinite; }
+.signup--hero .signup-label { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: center; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 10px; animation: glow 2.6s ease-in-out infinite; }
 @keyframes glow { 0%, 100% { text-shadow: 0 0 6px rgba(241, 215, 122, 0.45), 0 0 14px rgba(212, 173, 47, 0.25); } 50% { text-shadow: 0 0 10px rgba(241, 215, 122, 0.9), 0 0 24px rgba(212, 173, 47, 0.6); } }
 .signup--hero .signup-row { align-items: flex-end; gap: 16px; padding: 0; border: 0; border-radius: 0; background: none; }
 .signup--hero input[type="email"] { padding: 12px 2px; border-bottom: 2px solid rgba(247, 242, 228, 0.35); transition: border-color 0.2s; }
@@ -99,19 +99,38 @@ h2 em { font-style: normal; color: var(--gold); }
 .store-btn > span { display: grid; }
 .store-btn small { font-size: 0.54rem; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
 .store-btn b { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; }
-.hero-meta.hero-meta--below { display: none; }
 .waitlist-status:empty { min-height: 0; margin-top: 0; }
 
 /* Hero sign-up card: the page's main call to action */
 .join-card { position: relative; max-width: 540px; margin-top: 28px; padding: 22px 24px 18px; border-radius: 24px; background: linear-gradient(160deg, rgba(47, 107, 79, 0.42), rgba(7, 19, 13, 0.72) 70%); border: 1px solid rgba(212, 173, 47, 0.5); box-shadow: 0 0 0 4px rgba(212, 173, 47, 0.06), 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 48px rgba(212, 173, 47, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 .join-card .signup { margin-top: 0; max-width: none; }
-.join-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; margin: -2px 0 8px; color: var(--cream); }
-.join-note { font-size: 0.78rem; color: rgba(247, 242, 228, 0.55); margin-top: 2px; }
+.signup--hero .signup-label::before, .signup--hero .signup-label::after { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.signup--hero .signup-label::after { transform: scaleX(-1); }
+.join-title { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin: 0 0 14px; color: var(--cream); text-align: center; }
+.join-title em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.btn-owner { display: flex; width: 100%; margin-top: 10px; padding: 12px 20px; background: transparent; color: var(--gold-soft); border: 1px solid rgba(212, 173, 47, 0.55); }
+.btn-owner:hover { background: rgba(212, 173, 47, 0.12); }
+.btn-owner::after { content: "→"; display: inline-block; transition: transform 0.2s; }
+.btn-owner:hover::after { transform: translateX(3px); }
+.join-note { font-size: 0.78rem; color: rgba(247, 242, 228, 0.55); margin-top: 10px; text-align: center; }
 .join-note a { color: var(--gold-soft); }
 .btn-join { padding: 14px 24px; font-size: 0.98rem; box-shadow: 0 8px 24px rgba(212, 173, 47, 0.35); }
 .btn-join::after { content: "→"; display: inline-block; transition: transform 0.2s; }
 .btn-join:hover::after { transform: translateX(3px); }
 .join-card .hero-stores { max-width: none; margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--faint); }
+
+/* Hero logo: same motion as the app's launch splash and the video outros.
+   Pin pops up from its tip, then the fork and knife pop out (easeOutBack). */
+.hero-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.hero-logo { flex-shrink: 0; width: 46px; height: 69px; }
+.logo-mark { position: relative; display: block; width: 100%; height: 100%; transform-origin: 50% 100%; animation: logo-pin 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.15s both; filter: drop-shadow(0 6px 18px rgba(47, 107, 79, 0.55)); }
+.logo-mark svg { position: absolute; display: block; }
+.logo-pin { inset: 0; width: 100%; height: 100%; }
+.logo-crescent { left: 21.9%; top: 11.3%; width: 60%; height: 41.1%; z-index: 3; }
+.logo-tools { position: absolute; left: 52%; top: calc(24.8% - 2px); width: 18.8%; height: 25.4%; z-index: 2; transform-origin: 50% 100%; animation: logo-tools 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.79s both; }
+.logo-tools svg { inset: 0; width: 100%; height: 100%; }
+@keyframes logo-pin { from { opacity: 0; transform: translateY(7px) scale(0.86); } to { opacity: 1; transform: none; } }
+@keyframes logo-tools { from { opacity: 0; transform: translateY(3px) scale(0.82); } to { opacity: 1; transform: none; } }
 
 /* Hero */
 .hero { min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: 140px 0 80px; overflow: hidden; }
@@ -121,12 +140,9 @@ h2 em { font-style: normal; color: var(--gold); }
 .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
 .pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 8px; border-radius: 999px; background: var(--faint); border: 1px solid rgba(212, 173, 47, 0.35); font-size: 0.8rem; color: var(--gold-soft); }
 .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(127, 209, 166, 0.2); margin-left: 6px; }
-h1 { font-size: clamp(2.8rem, 5.6vw, 4.9rem); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; margin: 22px 0 18px; }
+h1 { font-size: clamp(2.4rem, 4.4vw, 3.8rem); line-height: 1; letter-spacing: -0.035em; font-weight: 800; margin: 20px 0 16px; }
 h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(--gold-soft)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: 1.15rem; color: var(--muted); max-width: 540px; line-height: 1.6; }
-.hero-meta { margin-top: 6px; font-size: 0.85rem; color: rgba(247, 242, 228, 0.5); display: flex; gap: 8px 18px; flex-wrap: wrap; }
-.hero-meta a { color: var(--gold-soft); }
-.hero-meta a:hover { text-decoration: underline; }
 
 .stage { position: relative; height: 620px; }
 .stage .phone { position: absolute; left: 50%; top: 50%; width: 290px; transform: translate(-50%, -50%) rotate(4deg); filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.6)); }
@@ -297,8 +313,6 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(
   .f1, .f2 { left: 0; }
   .f3 { right: 0; }
   .status-grid, .price-grid { grid-template-columns: 1fr 1fr; }
-  .hero-meta.hero-meta--beside { display: none; }
-  .hero-meta.hero-meta--below { display: flex; margin-top: -12px; }
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .bento .tile { grid-column: auto; grid-row: auto; min-height: 280px; }
   .t-map { min-height: 0 !important; padding-top: 332px; justify-content: flex-start; }
@@ -321,7 +335,10 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(
   .signup-row { flex-direction: column; border-radius: 22px; }
   .signup--hero .signup-row { align-items: stretch; border-radius: 0; gap: 10px; }
   .join-card { margin-top: 20px; padding: 16px 16px 14px; border-radius: 20px; }
-  .join-title { font-size: 1.12rem; margin-bottom: 2px; }
+  .hero-logo { width: 30px; height: 45px; }
+  .hero-top { gap: 10px; flex-wrap: nowrap; }
+  .hero-top .pill { font-size: 0.7rem; gap: 8px; padding: 6px 11px 6px 6px; white-space: nowrap; }
+  .join-title { font-size: 1.06rem; letter-spacing: -0.035em; margin-bottom: 8px; }
   .signup--hero input[type="email"] { padding-top: 8px; padding-bottom: 8px; }
   .join-card .hero-stores { margin-top: 12px; padding-top: 12px; }
   .hero { padding-top: 98px; }
@@ -344,14 +361,14 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--gold), var(
 
 @media (max-width: 560px) and (max-height: 620px) {
   .hero { padding-top: 92px; }
-  h1 { font-size: 2.45rem; margin: 12px 0 10px; }
+  h1 { font-size: 2.15rem; margin: 12px 0 10px; }
   .lede { font-size: 0.92rem; line-height: 1.5; }
   .join-card { margin-top: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .ticker-track, .rail { animation: none; }
+  .float, .ticker-track, .rail, .logo-mark, .logo-tools { animation: none; }
   .signup--hero .signup-label { animation: none; text-shadow: 0 0 10px rgba(241, 215, 122, 0.7); }
   .rail-viewport { overflow-x: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
